@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Made out to you</title>
+<meta name="claude:search" content="An interactive birthday gift designer and marketing pitch. It opens with screenshots of public posts about disappointing birthday gifts. The visitor then picks a lipstick shade, a perfume scent, a compact or a pouch, chooses a metal finish and engraves a name, or asks for a surprise that is wrapped and opened like a blind box. A short pitch follows. Ivory, deep berry and antique gold.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gloock&family=Pinyon+Script&display=swap">
+<style>
+:root{color-scheme:light;--ivory:#fbf4e8;--berry:#5a0628;--rasp:#a50f48;--ink:#35081b;--gold:#e3bd72}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.5 Figtree,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h1,.make h2{font-size:clamp(32px,4.2vw,50px)}
+button{min-height:52px;padding:0 28px;border:0;border-radius:26px;background:var(--berry);color:#fff;font:700 18px Figtree,sans-serif;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+:is(input,button):focus-visible,.o input:focus-visible+span{outline:3px solid var(--rasp);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.why,.pitch{padding:clamp(40px,5vw,76px) max(20px,6vw)}.why>*,.pitch>*,footer>*{max-width:1080px;margin-inline:auto}
+.why>p{margin-block:12px 26px;font-size:19px}.why>p.v{font:400 clamp(28px,3.8vw,44px)/1.1 Gloock,Georgia,serif;margin-block:34px 22px}.posts figcaption b{display:block;font-size:18px;line-height:1.35;margin-bottom:4px}
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.posts figure{margin:0;background:#101010;color:#fff;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.posts img{display:block;width:100%;height:auto}.posts figcaption{padding:12px 16px;font-size:15px;margin-top:auto}
+.posts .line,.posts .good{grid-column:1/-1}.line blockquote{display:none;margin:0;padding:18px 16px 0;font-size:19px;line-height:1.35}.posts .line img{padding:20px 12px 4px}
+.posts .good{background:var(--gold);color:var(--ink);justify-content:center}.good blockquote{margin:0;padding:20px 16px 0;font:400 24px/1.15 Gloock,Georgia,serif}
+.why small{display:block;margin-block:14px 22px;font-size:14px}
+@media(max-width:640px){.line img{display:none!important}.line blockquote{display:block}.posts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="why" id="why"><h1>Nykaa lost a customer over a birthday gift.</h1>
+<p>To earn this gift, a member spends at least ₹5,000 in a year, then shops again in her birthday month. Then Nykaa sends whatever it likes.</p>
+<div class="posts">
+<figure><img src="a/post-eyeliner.webp" width="937" height="751" alt="Post titled: Nykaa just lost me as a customer after this stupid birthday gift! Photo of a chrome eyeliner."><figcaption><b>She earned a gift. Nykaa sent a chrome eyeliner. She says she’s done.</b>Reddit post</figcaption></figure>
+<figure><img src="a/post-chatak.webp" width="937" height="701" alt="Post titled: Nykaa December birthday gift for prive (gold). Photo of a bright pink lipstick. The member says she got a chatak shade this year and last year too."><figcaption><b>This lipstick comes in 12 shades. Nobody asked her which one. She got a “chatak” last year too.</b>December gift, Prive Gold member, Reddit</figcaption></figure>
+<figure class="line"><img src="a/post-goth.webp" width="899" height="62" alt="Comment: I got a black nail paint once. I have never ordered anything to prove I am anywhere close to goth in my styling, never."><blockquote>“I got a black nail paint once.”</blockquote><figcaption><b>Black nail paint, for someone who says she has never ordered anything goth. Did anyone look at her orders?</b>Reddit comment</figcaption></figure>
+<figure class="good"><blockquote>“A really thoughtful gift by Nykaa!!!”</blockquote><figcaption><b>Some members do love theirs. That’s the problem: it’s luck.</b>Prive Platinum member, Reddit</figcaption></figure>
+</div><small>Individual public posts, not a survey. Usernames removed. Gift rules from Nykaa’s Prive help page.</small>
+<p class="v">The budget isn’t the mistake. Not asking is.</p><div><button type="button" id="start">So ask her. Try it</button></div></section>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
+.stage{background:radial-gradient(circle at 50% 46%,#8d1040,var(--berry) 62%);display:grid;place-items:center;padding:16px;overflow:hidden}
+.stage svg{width:100%;max-width:540px;max-height:90vh;display:block;overflow:visible}
+.make{padding:clamp(24px,3vw,48px) max(20px,4vw);align-self:center;max-width:640px;background:var(--ivory)}
+.make>p{margin:10px 0 0}
+label,legend{font-weight:600;display:block;margin:0 0 6px;padding:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+input[type=text]{width:100%;height:48px;border:1px solid #b79f86;border-radius:6px;padding:0 14px;font:600 17px Figtree,sans-serif;color:var(--ink);background:#fff}
+fieldset{border:0;padding:0;margin:16px 0 0}.o{display:flex;flex-wrap:wrap;gap:8px}
+.o label{margin:0;cursor:pointer;position:relative}.o input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.o span{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:#f0e2cd}
+.o i{width:18px;height:18px;border-radius:50%}.o input:checked+span{background:var(--berry);color:#fff}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px 4px}
+.sw span{flex-direction:column;gap:4px;padding:4px 0;background:none;font-size:14px;line-height:1.2;text-align:center}
+.sw i{width:42px;height:42px;border:3px solid var(--ivory);box-shadow:0 0 0 1px #b79f86}
+.sw input:checked+span{background:none;color:var(--ink)}.sw input:checked+span i{box-shadow:0 0 0 3px var(--berry)}
+#say{margin:6px 0 0;min-height:26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}#sur{background:none;color:var(--berry);box-shadow:inset 0 0 0 2px var(--berry)}
+#item,#base,#lid{transform-box:view-box;transform-origin:260px 380px}
+#item{transition:transform .5s cubic-bezier(.3,.9,.3,1),opacity .3s}
+#base{opacity:0;transform:translateY(120px);transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .3s}
+#lid{opacity:0;transform:translateY(-420px) rotate(-12deg);transition:transform .6s .5s cubic-bezier(.3,1.25,.5,1),opacity .1s .5s}
+.done #item{transform:translateY(40px) scale(.3);opacity:0}.done #base,.done #lid{opacity:1;transform:none}
+.opened #lid{transition:transform .55s cubic-bezier(.5,0,.8,.4),opacity .2s .4s}.opened #base{transition:transform .5s .75s,opacity .35s .75s}
+.opened #item{transition:transform .8s .4s cubic-bezier(.3,1.4,.5,1),opacity .2s .4s}
+#sway{transform-box:view-box;transform-origin:260px 540px;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+.star{transform-box:fill-box;transform-origin:center;animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:scale(.25);opacity:.3}50%{transform:scale(1) rotate(45deg);opacity:1}}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}.stage svg{height:44vh;width:auto}.make{align-self:start}}
+</style>
+<section class="top" id="make"><div class="stage"><svg id="art" viewBox="0 0 520 600" role="img" aria-label="Preview of the engraved gift">
+<defs><mask id="mk" style="mask-type:alpha"><g id="mki"></g></mask><linearGradient id="gl"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<g id="stars"></g><g id="base"><image href="a/base.webp" x="38" y="112" width="444"/></g>
+<g id="item"><g id="sway"><g id="gift"><g id="pic"></g><g id="txt"></g><g mask="url(#mk)"><rect id="sheen" x="-260" y="-60" width="170" height="760" fill="url(#gl)"/></g></g></g></g>
+<g id="lid"><image href="a/lid.webp" x="38" y="110" width="444"/><g id="tag"></g></g><g id="fx"></g></svg></div>
+<div class="make"><h2>What if she picked it herself?</h2><p>It’s not your birthday, but try it anyway.</p>
+<fieldset><legend>Pick your piece</legend><div class="o" id="ps"></div></fieldset>
+<fieldset><legend id="kl"></legend><div class="o sw" id="cs"></div><p id="say" aria-live="polite"></p></fieldset>
+<div class="two"><div><label for="nm">Your name</label><input type="text" id="nm" maxlength="14" autocomplete="off" placeholder="Your name"></div>
+<div><label for="dt">Your birthday</label><input type="text" id="dt" maxlength="14" autocomplete="off" placeholder="14 March"></div></div>
+<fieldset><legend>Pick your metal</legend><div class="o" id="fs"></div></fieldset>
+<div class="btns"><button id="go" type="button">Wrap it</button><button id="sur" type="button">Can’t choose? Surprise me</button></div></div></section>
+<style>
+.pitch h2,footer h2{font-size:clamp(30px,4vw,46px)}.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px;margin-block:28px 0}
+.vs div{padding:26px;border-radius:10px;background:#f0e2cd}.vs div+div{background:var(--berry);color:#fff}
+.vs h3{margin:0 0 8px;font-size:17px}.vs p{margin:0;font-size:clamp(20px,2.3vw,26px);line-height:1.3}
+
+footer{background:var(--berry);color:#fff;padding:clamp(36px,5vw,64px) max(20px,6vw)}footer p{margin-block:12px 0}footer small{display:block;margin-top:24px;font-size:14px;color:var(--gold)}
+@media(max-width:640px){.vs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="pitch" id="pitch"><h2 id="q">Which one would you keep?</h2>
+<div class="vs"><div><h3>A Prive Platinum birthday gift today</h3><p>Nykaa picks it. You don’t get a say, and you only get it if you buy something that month.</p></div>
+<div><h3 id="yh">The one you just made</h3><p id="yours"></p></div></div>
+</section>
+<style>
+.name{background:var(--berry);color:#fff;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,5vw,72px);align-items:center;padding:clamp(36px,5vw,70px) max(20px,6vw)}
+.name svg{width:100%;max-height:430px;display:block;justify-self:end}.name h2{font-size:clamp(38px,5.6vw,68px)}.name p{font-size:clamp(18px,2vw,22px);margin:18px 0 0;max-width:36ch}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}.three h3{font:400 30px/1.1 Gloock,Georgia,serif;margin:0 0 10px}.three p{margin:0}.three div p+p{margin-top:10px}
+.three b{color:var(--rasp)}.run{border-top:1px solid #d9c3a5;margin-top:40px!important;padding-top:28px;font-size:16px}
+@media(max-width:640px){.name,.three{grid-template-columns:minmax(0,1fr)}.name svg{max-height:280px;justify-self:center}}
+</style>
+<section class="name"><svg id="mine" viewBox="0 20 520 560" aria-hidden="true"></svg>
+<div><h2>Nobody throws away their own name.</h2><p id="stay"></p></div></section>
+<section class="pitch"><div class="three">
+<div><h3>She keeps it</h3><p>It’s a keepsake, not a freebie. Each year she renews Platinum, she adds a new piece to her set.</p></div>
+<div><h3>She films it</h3><p>The ribbon, the seal, then her own name. It’s made for an unboxing, and Gen Z would rather show off “mine” than what everyone got.</p><p>Creators get theirs first, engraved with their names. Then every member who posts hers does the marketing for free.</p></div>
+<div><h3>She comes back</h3><p>Every choice tells Nykaa a shade or scent she likes, so the next recommendation can finally feel like hers too.</p></div></div>
+<div class="three run"><p><b>What she gets.</b> Every Platinum member picks her piece, shade and words, with no purchase needed. A surprise comes only from shades like the ones she already buys.</p>
+<p id="role-p"><b>How I’d test it.</b> 500 members design their gift and 500 get the current one. Then compare repeat orders after 90 days.</p>
+<p><b>What could go wrong.</b> A misspelt name can’t be regifted. So: a spelling check, a dispatch deadline and a free remake.</p></div></section>
+<footer><h2>I’d love to make this for real.</h2><p>Reply to my email and I’ll walk you through it in 10 minutes.<br><strong>Aadya Goenka</strong>, for the <span id="role">retention marketing internship</span></p>
+<small>Independent student concept. Not affiliated with or endorsed by Nykaa. Shade and scent names are real Nykaa products, used as examples. Colours are approximate and the pieces are illustrations.</small></footer></main>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const F={gold:['Gold','#fff0c4','#e0ae55','#8a5a1c'],rose:['Rose gold','#ffe6dc','#e5a08c','#8c4634'],silver:['Silver','#ffffff','#c3c7d0','#5b6170']};
+const enamel={ivory:['Ivory','#f6e6d0','classic and quiet'],blush:['Blush','#eab0bd','soft and warm'],berry:['Berry','#8d1040','deep and rich'],emerald:['Emerald','#14594a','a proper jewel tone']};
+// the product lines: name, legend, thing it calls the choice, options [label, colour, description]
+const P={
+lipstick:['Lipstick','Pick your shade, from Nykaa Matte Luxe',{vintage:['Vintage','#c98a86','pink nude'],athleisure:['Athleisure','#c07468','warm pink nude'],truffle:['Truffle','#99605a','brown nude'],avocado:['Avocado Toast','#b3785c','light brown nude'],coffee:['Artisanal Coffee','#80483a','deep nude'],jager:['Jager Bomb','#93402f','rusty nude'],coachella:['Coachella','#cf6f80','neutral pink'],staycation:['Staycation','#bd5f6e','dusty pink'],pilates:['Pilates','#8e1f49','berry'],retail:['Retail Therapy','#5f1d3f','plum'],bachelorette:['Bachelorette','#b8141f','classic red'],kale:['Kale Smoothie','#a3301f','brick red']}],
+perfume:['Perfume','Pick your scent, from Moi by Nykaa',{raison:['Raison D’Etre','#eda0b4','rose and warm vanilla'],joie:['Joie De Vivre','#dbe08a','citrus and white florals'],cherry:['Cherry Bomb','#c2314a','sweet, juicy and smoky'],vanilla:['Vanilla Drip','#f1d794','pear and cake'],caramel:['Caramel Eclair','#c98438','sweet hazelnut'],pistachio:['Pistachio Swirl','#a9c07c','a pistachio gourmand']}],
+compact:['Compact mirror','Pick your enamel',enamel],pouch:['Makeup pouch','Pick your velvet',enamel]};
+const s={p:'lipstick',f:'gold',v:{lipstick:'truffle',perfume:'raison',compact:'ivory',pouch:'berry'},sup:false};
+let mode='open',busy=false; // open: designing, wrapped: in the box, mystery: surprise in the box, opened: surprise revealed
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=t=>new Promise(r=>setTimeout(r,calm?0:t)),how=calm?'auto':'smooth';
+const move=(e,k,o)=>calm||!e?null:e.animate(k,o);
+const im=(n,x,y,w)=>`<image href="a/${n}.webp" x="${x}" y="${y}" width="${w}"/>`;
+// where each piece sits, and its tint layer
+const at={compact:[34,66,452],lipstick:[98,42,324],perfume:[83,34,354],pouch:[42,120,436]};
+const layers=()=>{const v=s.v[s.p],a=at[s.p];return[im(`${s.p}-${s.f}`,...a),s.p==='lipstick'?im('lip-'+v,...a):s.p==='perfume'?im('scent-'+v,...a):v==='ivory'?'':im(`${s.p}-c-${v}`,...a)]};
+// engraved lettering: [centre x, baseline y, width, largest size, second line y, turn]
+const spot={compact:[260,318,270,84,364],lipstick:[345,414,160,50,0,-90],perfume:[265,398,146,46,420],pouch:[260,392,270,78,432]};
+const cut=(t,x,y,w,max,ink,edge)=>{const z=Math.min(max,w/(Math.max(t.length,3)*.43)),a=`x="${x}" text-anchor="middle" font-family="'Pinyon Script','Snell Roundhand',cursive" font-size="${z}"`;return`<g class="cut"><text ${a} y="${y+1.3}" fill="${edge}">${esc(t)}</text><text ${a} y="${y}" fill="${ink}">${esc(t)}</text></g>`};
+const name=()=>$('nm').value.trim(),nice=()=>P[s.p][2][s.v[s.p]];
+const words=()=>{const c=F[s.f],[x,y,w,z,y2,t]=spot[s.p],dark=(s.p==='compact'||s.p==='pouch')&&/berry|emerald/.test(s.v[s.p]),ink=dark?c[1]:c[3],d=$('dt').value.trim()||'made out to you';
+$('txt').innerHTML=`<g ${t?`transform="rotate(${t} ${x} ${y-14})"`:''}>${cut(name()||'Your name',x,y,w,z,ink,dark?'#0005':'#fff9')}${y2?`<text x="${x}" y="${y2}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="600" font-size="${s.p==='perfume'?12:17}" letter-spacing=".6" fill="${ink}">${esc(d)}</text>`:''}</g>`;
+$('tag').innerHTML=`<g transform="rotate(-4 260 450)"><rect x="118" y="410" width="300" height="82" rx="6" fill="#5a0628"/><rect x="124" y="416" width="288" height="70" rx="3" fill="none" stroke="#e3bd72" stroke-width="1.5"/>${cut('For '+(name()||'you'),284,464,205,50,'#f6dca6','#0006')}${im('seal',84,398,96)}</g>`;
+$('mine').innerHTML=mode==='mystery'?im('lid',38,110,444):$('pic').innerHTML+$('txt').innerHTML;
+const n=name(),it=`${nice()[0]} ${P[s.p][0].toLowerCase()}`,secret=mode==='mystery';
+$('say').textContent=secret?'It’s a secret until you open it.':`${nice()[0]}: ${nice()[2]}.`;
+$('yh').textContent=s.sup?'Your surprise':'The one you just made';
+$('yours').textContent=secret?'It’s still wrapped, and your name is already on it.':`${s.sup?'You asked for a surprise, and it’s still yours':'You chose it'}. A ${it} in ${F[s.f][0].toLowerCase()} that says “${n||'your name'}”.`;
+$('stay').textContent=secret?'A freebie ends up in a drawer. This one already has your name on it.':`A random freebie ends up in a drawer. ${{lipstick:'A lipstick',perfume:'A bottle',compact:'A compact',pouch:'A pouch'}[s.p]} engraved “${n||'your name'}” stays on the dresser. ${{lipstick:'When the colour runs out, she keeps the case',perfume:'When the scent runs out, she keeps the bottle',compact:'She opens it every day',pouch:'She carries it every day'}[s.p]}.`;
+$('q').textContent=n?`${n}, which one would you keep?`:'Which one would you keep?'};
+let shown='';const draw=()=>{const l=layers(),k=l.join('');if(k!==shown){shown=k;$('pic').innerHTML=k;$('mki').innerHTML=l[0]}words()};
+const radios=(id,k,o,dot)=>$(id).innerHTML=Object.entries(o).map(([v,t])=>`<label><input type="radio" name="${k}" id="${k}-${v}" value="${v}"><span>${dot?`<i style="background:${k==='f'?`linear-gradient(135deg,${t[1]},${t[2]} 55%,${t[3]})`:t[1]}"></i>`:''}${t[0]}</span></label>`).join('');
+const pick=()=>{for(const[k,v]of[['p',s.p],['f',s.f],['c',s.v[s.p]]])document.getElementsByName(k).forEach(e=>e.checked=mode!=='mystery'&&e.value===v)};
+const line=()=>{$('kl').textContent=P[s.p][1];radios('cs','c',P[s.p][2],1)};
+const set=m=>{mode=m;$('art').classList.toggle('done',m==='wrapped'||m==='mystery');$('art').classList.toggle('opened',m==='opened');
+$('go').textContent={open:'Wrap it',wrapped:'Now see the idea behind it',mystery:'Open your surprise',opened:'Now see the idea behind it'}[m];$('sur').textContent=m==='opened'?'Surprise me again':'Can’t choose? Surprise me';pick()};
+// motion
+const pop=()=>move($('gift'),[{transform:'translateY(-22px)',opacity:.3},{transform:'translateY(5px)',opacity:1,offset:.6},{transform:'none'}],{duration:480,easing:'ease-out'});
+const engrave=()=>document.querySelectorAll('#txt .cut').forEach(e=>move(e,[{clipPath:'inset(-30% 105% -30% -10%)'},{clipPath:'inset(-30% -10% -30% -10%)'}],{duration:1100,delay:200,fill:'backwards',easing:'ease-in-out'}));
+const shine=()=>move($('sheen'),[{transform:'translateX(0) skewX(-16deg)'},{transform:'translateX(1000px) skewX(-16deg)'}],{duration:1500,easing:'ease-in-out'});
+const confetti=y=>{if(calm)return;$('fx').innerHTML=Array.from({length:44},(_,i)=>i%3?`<rect x="254" y="${y}" width="${7+i%4*3}" height="6" rx="1"/>`:`<circle cx="260" cy="${y}" r="4"/>`).join('');
+[...$('fx').children].forEach((e,i)=>{e.style.cssText='transform-box:fill-box;transform-origin:center;fill:'+['#e3bd72','#fbf4e8','#f6dca6','#e58aa6'][i%4];const a=Math.random()*Math.PI*2,v=110+Math.random()*190,x=Math.cos(a)*v,u=Math.sin(a)*v-130;
+move(e,[{transform:'translate(0,0)',opacity:1},{transform:`translate(${x}px,${u}px) rotate(${x*2}deg)`,opacity:1,offset:.35,easing:'ease-in'},{transform:`translate(${x*1.3}px,${u+430}px) rotate(${x*5}deg)`,opacity:0}],{duration:1700+Math.random()*900,easing:'cubic-bezier(.1,.8,.3,1)',fill:'forwards'}).onfinish=()=>e.remove()})};
+const shake=n=>['base','lid'].forEach(i=>move($(i),[0,-3,3,-3,3,-2,0].map(a=>({transform:`rotate(${a}deg)`})),{duration:520,iterations:n}));
+const see=()=>{if(innerWidth<=640)$('make').scrollIntoView({block:'start',behavior:how})};
+const lock=b=>{busy=b;$('go').disabled=$('sur').disabled=b};
+const any=(o,not)=>{const k=Object.keys(o).filter(x=>x!==not);return k[Math.floor(Math.random()*k.length)]};
+$('stars').innerHTML=[[40,110,13],[484,130,16],[26,400,10],[500,390,12],[430,40,9],[96,36,8]].map(([x,y,z],i)=>`<path class="star" style="animation-delay:${-i*.47}s" fill="#e3bd72" d="M${x} ${y-z}Q${x} ${y} ${x+z} ${y}Q${x} ${y} ${x} ${y+z}Q${x} ${y} ${x-z} ${y}Q${x} ${y} ${x} ${y-z}Z"/>`).join('');
+$('make').onchange=e=>{const k=e.target.name,v=e.target.value;if(!'pfc'.includes(k||'?'))return;if(busy)return pick();
+s.sup=false;if(k==='c')s.v[s.p]=v;else s[k]=v;const mv=k==='p';if(mv||mode==='mystery')line();set('open');draw();if(mv){pop();engrave()}else shine();if(mv)$('p-'+v).focus({preventScroll:true})};
+let ty;for(const i of['nm','dt'])$(i).oninput=()=>{if(mode==='wrapped')set('open');draw();clearTimeout(ty);ty=setTimeout(shine,350)};
+const roll=not=>{s.p=any(P,not);s.v[s.p]=any(P[s.p][2],s.v[s.p]);s.f=any(F,s.f)};
+$('sur').onclick=async()=>{lock(true);see();set('open');const last=s.p;
+for(let i=0;i<(calm?1:11);i++){roll(s.p);draw();move($('gift'),[{transform:'translateX(80px)',opacity:0},{transform:'none',opacity:1}],{duration:90+i*12,easing:'ease-out'});await wait(95+i*17)}
+if(s.p===last)roll(last);s.sup=true;set('mystery');draw();await wait(1200);shake(2);await wait(1000);lock(false);$('go').focus({preventScroll:true})};
+$('go').onclick=async()=>{if(busy)return;
+if(mode==='open'){lock(true);see();set('wrapped');draw();await wait(1100);confetti(260);lock(false)}
+else if(mode==='mystery'){lock(true);see();shake(1);await wait(520);line();set('opened');draw();await wait(450);confetti(300);engrave();await wait(1100);shine();lock(false)}
+else $('pitch').scrollIntoView({behavior:how})};
+$('start').onclick=()=>$('make').scrollIntoView({behavior:how});
+// one page, two applications: add #social to the link for the social media role
+const test=$('role-p').innerHTML,role=()=>{const soc=location.hash==='#social';$('role').textContent=soc?'social media internship':'retention marketing internship';
+$('role-p').innerHTML=soc?'<b>How I’d launch it.</b> Creators open their surprise on camera, then members post “Guess my shade” stories. Track shares, saves and visits to the gift page.':test};
+addEventListener('hashchange',role);role();
+radios('ps','p',P);radios('fs','f',F,1);line();set('open');draw();
+const eye=new IntersectionObserver(v=>{if(v[0].isIntersecting){eye.disconnect();engrave();setTimeout(shine,1300)}},{threshold:.4});eye.observe($('art'));
+setInterval(()=>{if(!busy&&!document.hidden&&(mode==='open'||mode==='opened'))shine()},7000);
+addEventListener('load',()=>{const n=['seal'];for(const f in F)for(const p in P)n.push(`${p}-${f}`);for(const k in P.lipstick[2])n.push('lip-'+k);for(const k in P.perfume[2])n.push('scent-'+k);for(const k of['blush','berry','emerald'])n.push('compact-c-'+k,'pouch-c-'+k);self.keep=n.map(x=>{const i=new Image;i.src=`a/${x}.webp`;return i})});
+const h=self.claude?.hot;h?.snapshot?.(()=>({...s,mode,n:$('nm').value,d:$('dt').value}));
+h?.ready?.(v=>{if(!v?.v||!P[v.p]||!F[v.f])return;Object.assign(s,{p:v.p,f:v.f,sup:!!v.sup});for(const k in P)if(P[k][2][v.v[k]])s.v[k]=v.v[k];$('nm').value=v.n||'';$('dt').value=v.d||'';line();set(v.mode||'open');draw()});
+}</script></body></html>
