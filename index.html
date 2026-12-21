@@ -106,7 +106,7 @@ footer{background:var(--berry);color:#fff;padding:clamp(36px,5vw,64px) max(20px,
 <div class="three run"><p><b>What she gets.</b> Every Platinum member picks her piece, shade and words, with no purchase needed. A surprise comes only from shades like the ones she already buys.</p>
 <p id="role-p"><b>How I’d test it.</b> 500 members design their gift and 500 get the current one. Then compare repeat orders after 90 days.</p>
 <p><b>What could go wrong.</b> A misspelt name can’t be regifted. So: a spelling check, a dispatch deadline and a free remake.</p></div></section>
-<footer><h2>I’d love to make this for real.</h2><p>Reply to my email and I’ll walk you through it in 10 minutes.<br><strong>Aadya Goenka</strong>, for the <span id="role">retention marketing internship</span></p>
+<footer><h2>I’d love to make this for real.</h2><p>Reply to my message and I’ll walk you through it in 10 minutes.<br><strong>Aadya Goenka</strong>, for the <span id="role">retention marketing internship</span></p>
 <small>Independent student concept. Not affiliated with or endorsed by Nykaa. Shade and scent names are real Nykaa products, used as examples. Colours are approximate and the pieces are illustrations.</small></footer></main>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -126,7 +126,7 @@ const im=(n,x,y,w)=>`<image href="a/${n}.webp" x="${x}" y="${y}" width="${w}"/>`
 const at={compact:[34,66,452],lipstick:[98,42,324],perfume:[83,34,354],pouch:[42,120,436]};
 const layers=()=>{const v=s.v[s.p],a=at[s.p];return[im(`${s.p}-${s.f}`,...a),s.p==='lipstick'?im('lip-'+v,...a):s.p==='perfume'?im('scent-'+v,...a):v==='ivory'?'':im(`${s.p}-c-${v}`,...a)]};
 // engraved lettering: [centre x, baseline y, width, largest size, second line y, turn]
-const spot={compact:[260,318,270,84,364],lipstick:[345,414,160,50,0,-90],perfume:[265,398,146,46,420],pouch:[260,392,270,78,432]};
+const spot={compact:[260,314,270,84,378],lipstick:[345,414,160,50,0,-90],perfume:[265,398,146,46,420],pouch:[260,384,270,78,444]};
 const cut=(t,x,y,w,max,ink,edge)=>{const z=Math.min(max,w/(Math.max(t.length,3)*.43)),a=`x="${x}" text-anchor="middle" font-family="'Pinyon Script','Snell Roundhand',cursive" font-size="${z}"`;return`<g class="cut"><text ${a} y="${y+1.3}" fill="${edge}">${esc(t)}</text><text ${a} y="${y}" fill="${ink}">${esc(t)}</text></g>`};
 const name=()=>$('nm').value.trim(),nice=()=>P[s.p][2][s.v[s.p]];
 const words=()=>{const c=F[s.f],[x,y,w,z,y2,t]=spot[s.p],dark=(s.p==='compact'||s.p==='pouch')&&/berry|emerald/.test(s.v[s.p]),ink=dark?c[1]:c[3],d=$('dt').value.trim()||'made out to you';
@@ -136,8 +136,8 @@ $('mine').innerHTML=mode==='mystery'?im('lid',38,110,444):$('pic').innerHTML+$('
 const n=name(),it=`${nice()[0]} ${P[s.p][0].toLowerCase()}`,secret=mode==='mystery';
 $('say').textContent=secret?'It’s a secret until you open it.':`${nice()[0]}: ${nice()[2]}.`;
 $('yh').textContent=s.sup?'Your surprise':'The one you just made';
-$('yours').textContent=secret?'It’s still wrapped, and your name is already on it.':`${s.sup?'You asked for a surprise, and it’s still yours':'You chose it'}. A ${it} in ${F[s.f][0].toLowerCase()} that says “${n||'your name'}”.`;
-$('stay').textContent=secret?'A freebie ends up in a drawer. This one already has your name on it.':`A random freebie ends up in a drawer. ${{lipstick:'A lipstick',perfume:'A bottle',compact:'A compact',pouch:'A pouch'}[s.p]} engraved “${n||'your name'}” stays on the dresser. ${{lipstick:'When the colour runs out, she keeps the case',perfume:'When the scent runs out, she keeps the bottle',compact:'She opens it every day',pouch:'She carries it every day'}[s.p]}.`;
+$('yours').textContent=secret?'It’s still wrapped, and your name is already on it.':`${s.sup?'You asked for a surprise, and it’s still yours':'You chose it'}. ${/^[AEIOU]/.test(it)?'An':'A'} ${it} in ${F[s.f][0].toLowerCase()} that says “${n||'your name'}”.`;
+$('stay').textContent=secret?'A freebie ends up in a drawer. This one already has your name on it.':`A random freebie ends up in a drawer. ${{lipstick:'A lipstick',perfume:'A bottle',compact:'A compact',pouch:'A pouch'}[s.p]} engraved “${n||'your name'}” ${s.p==='pouch'?'goes everywhere with her':'stays on the dresser'}. ${{lipstick:'When the colour runs out, she keeps the case',perfume:'When the scent runs out, she keeps the bottle',compact:'She opens it every day',pouch:'She sees her name every time she opens it'}[s.p]}.`;
 $('q').textContent=n?`${n}, which one would you keep?`:'Which one would you keep?'};
 let shown='';const draw=()=>{const l=layers(),k=l.join('');if(k!==shown){shown=k;$('pic').innerHTML=k;$('mki').innerHTML=l[0]}words()};
 const radios=(id,k,o,dot)=>$(id).innerHTML=Object.entries(o).map(([v,t])=>`<label><input type="radio" name="${k}" id="${k}-${v}" value="${v}"><span>${dot?`<i style="background:${k==='f'?`linear-gradient(135deg,${t[1]},${t[2]} 55%,${t[3]})`:t[1]}"></i>`:''}${t[0]}</span></label>`).join('');
@@ -153,7 +153,7 @@ const confetti=y=>{if(calm)return;$('fx').innerHTML=Array.from({length:44},(_,i)
 [...$('fx').children].forEach((e,i)=>{e.style.cssText='transform-box:fill-box;transform-origin:center;fill:'+['#e3bd72','#fbf4e8','#f6dca6','#e58aa6'][i%4];const a=Math.random()*Math.PI*2,v=110+Math.random()*190,x=Math.cos(a)*v,u=Math.sin(a)*v-130;
 move(e,[{transform:'translate(0,0)',opacity:1},{transform:`translate(${x}px,${u}px) rotate(${x*2}deg)`,opacity:1,offset:.35,easing:'ease-in'},{transform:`translate(${x*1.3}px,${u+430}px) rotate(${x*5}deg)`,opacity:0}],{duration:1700+Math.random()*900,easing:'cubic-bezier(.1,.8,.3,1)',fill:'forwards'}).onfinish=()=>e.remove()})};
 const shake=n=>['base','lid'].forEach(i=>move($(i),[0,-3,3,-3,3,-2,0].map(a=>({transform:`rotate(${a}deg)`})),{duration:520,iterations:n}));
-const see=()=>{if(innerWidth<=640)$('make').scrollIntoView({block:'start',behavior:how})};
+const see=()=>{const b=$('art').getBoundingClientRect();if(b.top<0||b.bottom>innerHeight)$('make').scrollIntoView({block:'start',behavior:how})};
 const lock=b=>{busy=b;$('go').disabled=$('sur').disabled=b};
 const any=(o,not)=>{const k=Object.keys(o).filter(x=>x!==not);return k[Math.floor(Math.random()*k.length)]};
 $('stars').innerHTML=[[40,110,13],[484,130,16],[26,400,10],[500,390,12],[430,40,9],[96,36,8]].map(([x,y,z],i)=>`<path class="star" style="animation-delay:${-i*.47}s" fill="#e3bd72" d="M${x} ${y-z}Q${x} ${y} ${x+z} ${y}Q${x} ${y} ${x} ${y+z}Q${x} ${y} ${x-z} ${y}Q${x} ${y} ${x} ${y-z}Z"/>`).join('');
